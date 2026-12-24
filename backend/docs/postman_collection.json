@@ -1,0 +1,430 @@
+{
+ "info": {
+  "name": "Expense Tracker API",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "auth": {
+  "type": "bearer",
+  "bearer": [
+   {
+    "key": "token",
+    "value": "{{token}}"
+   }
+  ]
+ },
+ "variable": [
+  {
+   "key": "baseUrl",
+   "value": "http://localhost:5000/api"
+  },
+  {
+   "key": "token",
+   "value": ""
+  },
+  {
+   "key": "expenseId",
+   "value": ""
+  },
+  {
+   "key": "incomeId",
+   "value": ""
+  },
+  {
+   "key": "budgetId",
+   "value": ""
+  }
+ ],
+ "item": [
+  {
+   "name": "POST /auth/register",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/auth/register",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"name\": \"Rahim\",\n  \"email\": \"rahim@example.com\",\n  \"password\": \"Test@12345\"\n}"
+    },
+    "auth": {
+     "type": "noauth"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "const d=pm.response.json().data; if(d&&d.token) pm.collectionVariables.set('token',d.token);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "POST /auth/login",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/auth/login",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"email\": \"rahim@example.com\",\n  \"password\": \"Test@12345\"\n}"
+    },
+    "auth": {
+     "type": "noauth"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "const d=pm.response.json().data; if(d&&d.token) pm.collectionVariables.set('token',d.token);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "GET /auth/me",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/auth/me",
+    "header": []
+   }
+  },
+  {
+   "name": "GET /users/profile",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/users/profile",
+    "header": []
+   }
+  },
+  {
+   "name": "PUT /users/profile",
+   "request": {
+    "method": "PUT",
+    "url": "{{baseUrl}}/users/profile",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"name\": \"Rahim Uddin\"\n}"
+    }
+   }
+  },
+  {
+   "name": "POST /expenses",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/expenses",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"title\": \"Lunch\",\n  \"amount\": 250,\n  \"category\": \"Food\",\n  \"paymentMethod\": \"Cash\",\n  \"date\": \"2026-12-24\"\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "const d=pm.response.json().data; if(d) pm.collectionVariables.set('expenseId',d._id);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "GET /expenses",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/expenses",
+    "header": []
+   }
+  },
+  {
+   "name": "GET /expenses/{{expenseId}}",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/expenses/{{expenseId}}",
+    "header": []
+   }
+  },
+  {
+   "name": "PUT /expenses/{{expenseId}}",
+   "request": {
+    "method": "PUT",
+    "url": "{{baseUrl}}/expenses/{{expenseId}}",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"amount\": 350\n}"
+    }
+   }
+  },
+  {
+   "name": "DELETE /expenses/{{expenseId}}",
+   "request": {
+    "method": "DELETE",
+    "url": "{{baseUrl}}/expenses/{{expenseId}}",
+    "header": []
+   }
+  },
+  {
+   "name": "POST /incomes",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/incomes",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"title\": \"Salary\",\n  \"amount\": 30000,\n  \"source\": \"Job\",\n  \"type\": \"monthly\",\n  \"date\": \"2026-12-01\"\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "const d=pm.response.json().data; if(d) pm.collectionVariables.set('incomeId',d._id);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "GET /incomes",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/incomes",
+    "header": []
+   }
+  },
+  {
+   "name": "GET /incomes/{{incomeId}}",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/incomes/{{incomeId}}",
+    "header": []
+   }
+  },
+  {
+   "name": "PUT /incomes/{{incomeId}}",
+   "request": {
+    "method": "PUT",
+    "url": "{{baseUrl}}/incomes/{{incomeId}}",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"amount\": 30100\n}"
+    }
+   }
+  },
+  {
+   "name": "DELETE /incomes/{{incomeId}}",
+   "request": {
+    "method": "DELETE",
+    "url": "{{baseUrl}}/incomes/{{incomeId}}",
+    "header": []
+   }
+  },
+  {
+   "name": "POST /budgets",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/budgets",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"category\": \"Food\",\n  \"amount\": 8000,\n  \"month\": 12,\n  \"year\": 2026\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "const d=pm.response.json().data; if(d) pm.collectionVariables.set('budgetId',d._id);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "GET /budgets",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/budgets",
+    "header": []
+   }
+  },
+  {
+   "name": "GET /budgets/{{budgetId}}",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/budgets/{{budgetId}}",
+    "header": []
+   }
+  },
+  {
+   "name": "PUT /budgets/{{budgetId}}",
+   "request": {
+    "method": "PUT",
+    "url": "{{baseUrl}}/budgets/{{budgetId}}",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"amount\": 8100\n}"
+    }
+   }
+  },
+  {
+   "name": "DELETE /budgets/{{budgetId}}",
+   "request": {
+    "method": "DELETE",
+    "url": "{{baseUrl}}/budgets/{{budgetId}}",
+    "header": []
+   }
+  },
+  {
+   "name": "GET /incomes/summary?year=2026",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/incomes/summary?year=2026",
+    "header": []
+   }
+  },
+  {
+   "name": "GET /dashboard/summary",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/dashboard/summary",
+    "header": []
+   }
+  },
+  {
+   "name": "GET /reports/monthly?month=12&year=2026",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/reports/monthly?month=12&year=2026",
+    "header": []
+   }
+  },
+  {
+   "name": "GET /reports/yearly?year=2026",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/reports/yearly?year=2026",
+    "header": []
+   }
+  },
+  {
+   "name": "GET /reports/categories",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/reports/categories",
+    "header": []
+   }
+  },
+  {
+   "name": "GET /reports/transactions",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/reports/transactions",
+    "header": []
+   }
+  },
+  {
+   "name": "POST /auth/logout",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/auth/logout",
+    "header": []
+   }
+  },
+  {
+   "name": "POST /auth/login",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/auth/login",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"email\": \"rahim@example.com\",\n  \"password\": \"Test@12345\"\n}"
+    },
+    "auth": {
+     "type": "noauth"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "const d=pm.response.json().data; if(d&&d.token) pm.collectionVariables.set('token',d.token);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "DELETE /users/profile",
+   "request": {
+    "method": "DELETE",
+    "url": "{{baseUrl}}/users/profile",
+    "header": []
+   }
+  }
+ ]
+}
