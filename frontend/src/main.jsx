@@ -1,0 +1,13 @@
+import { createRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
+import { Toaster } from 'react-hot-toast';
+import { MotionConfig } from 'framer-motion';
+import { AuthProvider } from './context/AuthContext';
+import { ThemeProvider } from './context/ThemeContext';
+import App from './App';
+import './index.css';
+createRoot(document.getElementById('root')).render(
+  <MotionConfig reducedMotion="user"><BrowserRouter><ThemeProvider><AuthProvider>
+    <App /><Toaster />
+  </AuthProvider></ThemeProvider></BrowserRouter></MotionConfig>
+);
